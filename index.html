@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volta Solutions — Licensed Electricians, South-East Queensland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Syne:wght@400;500;600;700;800&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #F2DFCA;
+  --cream2:  #EDD5B8;
+  --cream3:  #E8CBAA;
+  --charcoal:#2A2520;
+  --char2:   #1C1914;
+  --char3:   #3A342D;
+  --white:   #FDFAF6;
+  --muted:   #7A6E65;
+  --light:   #B0A49A;
+  --border:  #E0D0BC;
+  --border-d:rgba(255,255,255,0.09);
+  --accent:  #2A2520;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  font-family: 'Mulish', sans-serif;
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* ─── LOGO SVG ─── */
+.logo-svg { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+.logo-icon { flex-shrink: 0; }
+.logo-wordmark {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 800; letter-spacing: 2.5px;
+  text-transform: uppercase; line-height: 1.15;
+  color: var(--white); transition: color 0.4s;
+}
+.logo-wordmark span { display: block; }
+nav.solid .logo-wordmark { color: var(--charcoal); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 56px; height: 72px;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+nav.solid {
+  background: var(--white);
+  border-color: var(--border);
+  box-shadow: 0 1px 20px rgba(42,37,32,0.07);
+}
+
+/* icon colour when nav is transparent (over dark hero) vs solid (over light bg) */
+nav .plug-circle { stroke: rgba(255,255,255,0.85); transition: stroke 0.4s; }
+nav .plug-fill   { fill:   rgba(255,255,255,0.85); transition: fill   0.4s; }
+nav.solid .plug-circle { stroke: var(--charcoal); }
+nav.solid .plug-fill   { fill:   var(--charcoal); }
+
+.nav-center {
+  display: flex; gap: 4px; list-style: none;
+  justify-content: center; align-items: center;
+}
+.nav-center a {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.3px;
+  color: rgba(255,255,255,0.48); text-decoration: none;
+  padding: 8px 15px; border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.nav-center a:hover { color: white; background: rgba(255,255,255,0.07); }
+nav.solid .nav-center a { color: var(--muted); }
+nav.solid .nav-center a:hover { color: var(--charcoal); background: var(--cream); }
+
+.nav-right {
+  display: flex; align-items: center; justify-content: flex-end; gap: 20px;
+}
+.nav-tel {
+  font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+  color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s;
+}
+.nav-tel:hover { color: white; }
+nav.solid .nav-tel { color: var(--charcoal); }
+.nav-btn {
+  font-family: 'Mulish', sans-serif; font-size: 13px; font-weight: 700;
+  padding: 9px 22px; border-radius: 6px;
+  background: var(--cream); color: var(--charcoal);
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
+}
+.nav-btn:hover { background: var(--cream2); transform: translateY(-1px); }
+nav.solid .nav-btn { background: var(--charcoal); color: var(--cream); }
+nav.solid .nav-btn:hover { background: var(--char3); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+}
+.hamburger span { display: block; width: 24px; height: 1.5px; background: white; transition: background 0.4s; }
+nav.solid .hamburger span { background: var(--charcoal); }
+
+/* ─── HERO ─── */
+#hero {
+  background: var(--char2);
+  min-height: 100vh;
+  padding-top: 72px;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(242,223,202,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,223,202,0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.hero-glow {
+  position: absolute; top: -10%; right: -5%;
+  width: 60%; height: 110%;
+  background: radial-gradient(ellipse at 75% 35%, rgba(242,223,202,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-main {
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+  max-width: 1280px; width: 100%; margin: 0 auto;
+  padding: 60px 56px; align-items: center; gap: 80px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(242,223,202,0.4); margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--cream3); }
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px, 7vw, 96px);
+  font-weight: 600; line-height: 1.0; letter-spacing: -1px;
+  color: var(--white); margin-bottom: 28px;
+}
+h1 em { font-style: italic; color: var(--cream2); }
+
+.hero-p {
+  font-size: 16px; font-weight: 300; line-height: 1.85;
+  color: rgba(242,223,202,0.45); max-width: 420px; margin-bottom: 44px;
+}
+.hero-acts { display: flex; gap: 14px; align-items: center; }
+.btn-cream {
+  font-family: 'Mulish', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 14px 30px; border-radius: 6px;
+  background: var(--cream); color: var(--charcoal);
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-cream:hover { background: var(--cream2); transform: translateY(-2px); }
+.btn-ghost {
+  font-family: 'Mulish', sans-serif; font-size: 14px; font-weight: 600;
+  padding: 14px 20px; color: rgba(242,223,202,0.55);
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(242,223,202,0.15);
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--cream); border-color: rgba(242,223,202,0.4); }
+
+.hero-right { position: relative; z-index: 1; }
+.hero-svc-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0; border-bottom: 1px solid rgba(242,223,202,0.07);
+  transition: padding-left 0.25s;
+}
+.hero-svc-item:first-child { border-top: 1px solid rgba(242,223,202,0.07); }
+.hero-svc-item:hover { padding-left: 8px; }
+.hs-name {
+  font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600;
+  color: rgba(242,223,202,0.6); transition: color 0.2s;
+}
+.hero-svc-item:hover .hs-name { color: var(--cream); }
+.hs-cat {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(242,223,202,0.2);
+}
+
+.hero-strip {
+  background: rgba(242,223,202,0.04);
+  border-top: 1px solid rgba(242,223,202,0.07);
+  padding: 28px 56px;
+}
+.hero-strip-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-block { padding: 8px 0; border-right: 1px solid rgba(242,223,202,0.07); text-align: center; }
+.stat-block:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600;
+  color: var(--cream); line-height: 1; letter-spacing: -1px;
+}
+.stat-num em { font-style: normal; color: var(--cream3); }
+.stat-lbl { font-size: 12px; color: rgba(242,223,202,0.3); margin-top: 4px; }
+
+/* ─── SHARED ─── */
+section { padding: 120px 56px; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 16px; display: block;
+}
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 5.5vw, 68px); font-weight: 600;
+  line-height: 1.0; letter-spacing: -0.5px; color: var(--charcoal); margin-bottom: 24px;
+}
+h2 em { font-style: italic; color: var(--muted); }
+
+/* ─── ABOUT ─── */
+#about { background: var(--white); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+.about-lead {
+  font-size: 19px; font-weight: 300; line-height: 1.8; color: var(--charcoal);
+  border-left: 3px solid var(--cream3); padding-left: 24px; margin-bottom: 28px;
+}
+.about-body { font-size: 15px; line-height: 1.9; color: var(--muted); }
+.about-body p + p { margin-top: 16px; }
+.about-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 36px;
+  font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--charcoal); text-decoration: none;
+  border-bottom: 2px solid var(--cream3); padding-bottom: 3px;
+  transition: gap 0.2s, border-color 0.2s;
+}
+.about-link:hover { gap: 16px; border-color: var(--charcoal); }
+
+.spec-table {
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px;
+}
+.spec-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 24px; border-bottom: 1px solid var(--border);
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light); }
+.spec-val { font-size: 14px; font-weight: 600; color: var(--charcoal); text-align: right; }
+
+.num-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.num-card {
+  background: var(--cream); border-radius: 10px; padding: 28px 24px;
+  border: 1px solid var(--border);
+}
+.nc-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600;
+  color: var(--charcoal); line-height: 1; letter-spacing: -1px;
+}
+.nc-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* ─── SERVICES ─── */
+#services { background: var(--charcoal); padding-bottom: 0; }
+.svc-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+.svc-head .eyebrow { color: rgba(242,223,202,0.3); }
+.svc-head h2 { color: var(--cream); margin-bottom: 0; }
+.svc-head h2 em { color: rgba(242,223,202,0.45); }
+.svc-note { font-size: 14px; color: rgba(242,223,202,0.3); max-width: 280px; text-align: right; line-height: 1.7; }
+
+.svc-row {
+  display: grid; grid-template-columns: 52px 1fr 1fr;
+  gap: 48px; align-items: center;
+  padding: 30px 0; border-top: 1px solid rgba(242,223,202,0.07);
+  position: relative; transition: padding-left 0.2s;
+}
+.svc-row:last-child { border-bottom: 1px solid rgba(242,223,202,0.07); }
+.svc-row:hover { padding-left: 6px; }
+.svc-n {
+  font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500;
+  color: rgba(242,223,202,0.15); letter-spacing: -0.5px; transition: color 0.2s;
+}
+.svc-row:hover .svc-n { color: var(--cream3); }
+.svc-t {
+  font-family: 'Syne', sans-serif; font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700; color: rgba(242,223,202,0.75); transition: color 0.2s;
+}
+.svc-row:hover .svc-t { color: var(--cream); }
+.svc-d { font-size: 14px; color: rgba(242,223,202,0.3); line-height: 1.75; }
+
+.svc-footer {
+  background: var(--cream); padding: 60px 56px; margin-top: 72px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
+}
+.sf-text {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600; color: var(--charcoal); line-height: 1.1;
+}
+.sf-text em { font-style: italic; color: var(--muted); }
+.sf-acts { display: flex; gap: 16px; align-items: center; flex-shrink: 0; }
+.btn-dark {
+  font-family: 'Mulish', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 13px 28px; background: var(--charcoal); color: var(--cream);
+  border-radius: 6px; text-decoration: none; transition: background 0.2s;
+}
+.btn-dark:hover { background: var(--char3); }
+.sf-tel {
+  font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.sf-tel:hover { color: var(--charcoal); }
+
+/* ─── AREAS ─── */
+#areas { background: var(--cream); }
+.areas-layout { display: grid; grid-template-columns: 5fr 4fr; gap: 100px; align-items: start; }
+.areas-intro { font-size: 16px; color: var(--muted); line-height: 1.85; margin-bottom: 44px; max-width: 460px; }
+
+.areas-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--white);
+}
+.area-cell {
+  padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--charcoal);
+  border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  transition: background 0.15s, color 0.15s;
+}
+.area-cell:hover { background: var(--charcoal); color: var(--cream); }
+.area-cell:nth-child(3n) { border-right: none; }
+.area-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+.areas-right { padding-top: 4px; }
+.contact-card {
+  background: var(--charcoal); border-radius: 12px; padding: 40px; margin-bottom: 14px;
+}
+.cc-lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(242,223,202,0.25); margin-bottom: 16px; display: block;
+}
+.cc-phone {
+  font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 600;
+  letter-spacing: -1px; color: var(--cream); text-decoration: none; display: block;
+  margin-bottom: 18px; line-height: 1; transition: color 0.2s;
+}
+.cc-phone:hover { color: var(--cream3); }
+.cc-email {
+  font-size: 14px; font-weight: 500; color: rgba(242,223,202,0.35);
+  text-decoration: none; transition: color 0.2s;
+}
+.cc-email:hover { color: var(--cream); }
+
+.hours-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.h-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.h-row:last-child { border-bottom: none; }
+.h-day { font-weight: 600; color: var(--charcoal); }
+.h-time { color: var(--muted); }
+.h-special { color: var(--char3); font-weight: 600; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--white); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-form {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 12px; padding: 48px;
+}
+.form-title {
+  font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+  color: var(--charcoal); margin-bottom: 32px;
+}
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+}
+.field input, .field select, .field textarea {
+  width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 7px;
+  font-family: 'Mulish', sans-serif; font-size: 14px; color: var(--charcoal);
+  background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--charcoal); box-shadow: 0 0 0 3px rgba(42,37,32,0.07);
+}
+.field textarea { resize: vertical; min-height: 108px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.submit-btn {
+  width: 100%; padding: 15px; background: var(--charcoal); color: var(--cream);
+  border: none; border-radius: 7px;
+  font-family: 'Mulish', sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; margin-top: 4px;
+  transition: background 0.2s, transform 0.15s;
+}
+.submit-btn:hover { background: var(--char3); transform: translateY(-2px); }
+
+.contact-right { padding-top: 4px; }
+.contact-right h2 { margin-bottom: 16px; }
+.contact-tag { font-size: 16px; color: var(--muted); line-height: 1.85; margin-bottom: 48px; max-width: 400px; }
+.ci { margin-bottom: 28px; }
+.ci-lbl { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--light); margin-bottom: 6px; }
+.ci-val { font-size: 16px; font-weight: 600; color: var(--charcoal); }
+.ci-val a { color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--cream3); }
+.ci-val a:hover { border-color: var(--charcoal); }
+.lic-panel {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 10px; padding: 24px 28px;
+  margin-top: 36px; display: flex; align-items: center; gap: 18px;
+}
+.lic-icon {
+  width: 42px; height: 42px; border-radius: 8px;
+  background: var(--charcoal); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.lic-lbl { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--light); }
+.lic-val { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-top: 3px; }
+
+/* ─── FOOTER ─── */
+footer { background: var(--char2); padding: 0 56px; border-top: 1px solid rgba(242,223,202,0.06); }
+.footer-top {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 40px 0; border-bottom: 1px solid rgba(242,223,202,0.06);
+  flex-wrap: wrap; gap: 24px;
+}
+/* logo icon colour in footer (always on dark bg) */
+footer .plug-circle { stroke: rgba(242,223,202,0.8); }
+footer .plug-fill   { fill:   rgba(242,223,202,0.8); }
+footer .logo-wordmark { color: var(--cream); }
+
+.footer-links { display: flex; gap: 28px; }
+.footer-links a {
+  font-size: 13px; font-weight: 600; color: rgba(242,223,202,0.3);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--cream); }
+.footer-bot {
+  max-width: 1200px; margin: 0 auto;
+  padding: 22px 0; display: flex; justify-content: space-between;
+  font-size: 12px; color: rgba(242,223,202,0.2); flex-wrap: wrap; gap: 12px;
+}
+
+/* ─── MOBILE MENU ─── */
+.mob-menu {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: var(--char2); flex-direction: column;
+  justify-content: center; padding: 56px;
+}
+.mob-menu.open { display: flex; }
+.mob-close { position: absolute; top: 24px; right: 28px; background: none; border: none; color: rgba(242,223,202,0.4); font-size: 24px; cursor: pointer; }
+.mob-menu a {
+  font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 700;
+  color: rgba(242,223,202,0.65); text-decoration: none;
+  padding: 14px 0; border-bottom: 1px solid rgba(242,223,202,0.08); transition: color 0.2s;
+}
+.mob-menu a:hover { color: var(--cream); }
+.mob-phone {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px !important; color: var(--cream3) !important;
+  margin-top: 20px; border-bottom: none !important;
+}
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+/* ─── PORTFOLIO ─── */
+#portfolio { background: var(--char2); }
+#portfolio .eyebrow { color: rgba(242,223,202,0.3); }
+#portfolio h2 { color: var(--cream); }
+#portfolio h2 em { color: rgba(242,223,202,0.45); }
+.portfolio-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+.portfolio-head-note { font-size: 14px; color: rgba(242,223,202,0.3); max-width: 280px; line-height: 1.7; text-align: right; }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.p-card {
+  position: relative; overflow: hidden; cursor: default;
+  background: var(--char3);
+  aspect-ratio: 4/3;
+}
+.p-card:first-child { grid-column: span 2; aspect-ratio: auto; min-height: 340px; }
+.p-card:nth-child(4) { grid-column: span 2; aspect-ratio: auto; min-height: 300px; }
+
+/* Stylised placeholder backgrounds using CSS patterns */
+.p-card-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.5s ease;
+}
+.p-card:hover .p-card-bg { transform: scale(1.04); }
+
+.p-bg-1 { background: linear-gradient(135deg, #1a2a3a 0%, #0f1f2e 50%, #1a1510 100%); }
+.p-bg-1::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(242,223,202,0.02) 0px, rgba(242,223,202,0.02) 1px, transparent 1px, transparent 40px); }
+
+.p-bg-2 { background: linear-gradient(160deg, #1C1914 0%, #2a2010 60%, #1a1a0a 100%); }
+.p-bg-2::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 70%, rgba(232,203,170,0.08) 0%, transparent 60%); }
+
+.p-bg-3 { background: linear-gradient(200deg, #111820 0%, #0d1520 100%); }
+.p-bg-3::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(242,223,202,0.015) 0px, rgba(242,223,202,0.015) 1px, transparent 1px, transparent 60px); }
+
+.p-bg-4 { background: linear-gradient(120deg, #1a1510 0%, #201a10 50%, #0f1218 100%); }
+.p-bg-4::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(242,223,202,0.02) 0px, rgba(242,223,202,0.02) 1px, transparent 1px, transparent 50px); }
+
+.p-bg-5 { background: linear-gradient(180deg, #0f1a10 0%, #0a1510 100%); }
+.p-bg-5::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(100,180,100,0.06) 0%, transparent 55%); }
+
+.p-bg-6 { background: linear-gradient(135deg, #101a28 0%, #0a1020 100%); }
+.p-bg-6::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(60deg, rgba(242,223,202,0.015) 0px, rgba(242,223,202,0.015) 1px, transparent 1px, transparent 35px); }
+
+/* SVG icon centred in card */
+.p-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; opacity: 0.12;
+  transition: opacity 0.3s;
+}
+.p-card:hover .p-icon { opacity: 0.06; }
+
+/* Overlay */
+.p-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,8,5,0.92) 0%, rgba(10,8,5,0.3) 55%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px 28px 28px;
+}
+.p-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--cream3); margin-bottom: 8px; opacity: 0.7;
+}
+.p-title {
+  font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700;
+  color: var(--cream); line-height: 1.2; margin-bottom: 6px;
+}
+.p-card:first-child .p-title { font-size: 26px; }
+.p-sub { font-size: 13px; color: rgba(242,223,202,0.4); line-height: 1.5; }
+.p-loc {
+  font-size: 12px; font-weight: 600; color: rgba(242,223,202,0.3);
+  margin-top: 10px; display: flex; align-items: center; gap: 5px;
+}
+.p-loc::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--cream3); }
+
+/* Upload prompt strip */
+.portfolio-upload {
+  margin-top: 2px; background: rgba(242,223,202,0.03);
+  border: 1px dashed rgba(242,223,202,0.1);
+  border-radius: 0; padding: 20px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.pu-text { font-size: 13px; color: rgba(242,223,202,0.3); }
+.pu-text strong { color: rgba(242,223,202,0.5); font-weight: 600; }
+
+@media (max-width: 880px) {
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .p-card:first-child, .p-card:nth-child(4) { grid-column: span 2; }
+  .portfolio-head-note { text-align: left; }
+}
+@media (max-width: 540px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .p-card:first-child, .p-card:nth-child(4) { grid-column: span 1; min-height: 260px; }
+}
+
+@media (max-width: 1024px) {
+  nav, section, footer { padding-left: 32px; padding-right: 32px; }
+  .hero-main, .hero-strip, .svc-footer { padding-left: 32px; padding-right: 32px; }
+}
+@media (max-width: 880px) {
+  .nav-center, .nav-right { display: none; }
+  nav { grid-template-columns: 1fr auto; }
+  .hamburger { display: flex; }
+  section { padding-top: 80px; padding-bottom: 80px; }
+  .hero-main { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 48px; gap: 0; }
+  .hero-right { display: none; }
+  .hero-strip-inner { grid-template-columns: 1fr 1fr; }
+  .stat-block:nth-child(2) { border-right: none; }
+  .stat-block:nth-child(3) { border-top: 1px solid rgba(242,223,202,0.07); }
+  .about-layout, .areas-layout, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+  .svc-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .svc-note { text-align: left; }
+  .svc-row { grid-template-columns: 40px 1fr; }
+  .svc-d { display: none; }
+  .svc-footer { flex-direction: column; align-items: flex-start; padding: 48px 32px; }
+  .areas-grid { grid-template-columns: 1fr 1fr; }
+  .area-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+  .area-cell:nth-child(2n) { border-right: none; }
+  .footer-top { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 540px) {
+  h1 { font-size: 52px; }
+  .two-col { grid-template-columns: 1fr; }
+  nav, section, footer { padding-left: 24px; padding-right: 24px; }
+  .hero-main, .hero-strip, .svc-footer { padding-left: 24px; padding-right: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable logo macro — rendered inline each time needed -->
+<!-- NAV -->
+<nav id="nav">
+  <!-- LOGO -->
+  <a class="logo-svg" href="#hero">
+    <svg class="logo-icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Circle (open at bottom like the logo) -->
+      <path class="plug-circle" d="M34 21 A13 13 0 1 1 8.5 28" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Plug body -->
+      <rect class="plug-fill" x="16" y="19" width="10" height="9" rx="2" fill="rgba(255,255,255,0.85)"/>
+      <!-- Prongs -->
+      <rect class="plug-fill" x="18" y="13" width="2.5" height="7" rx="1.2" fill="rgba(255,255,255,0.85)"/>
+      <rect class="plug-fill" x="21.5" y="13" width="2.5" height="7" rx="1.2" fill="rgba(255,255,255,0.85)"/>
+      <!-- Cord -->
+      <path class="plug-circle" d="M21 28 L21 35" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="logo-wordmark"><span>Volta</span><span>Solutions</span></div>
+  </a>
+
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#areas">Areas</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a class="nav-btn" href="#contact">Get a Quote</a>
+  </div>
+  <button class="hamburger" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#areas" onclick="closeMob()">Areas</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a class="mob-phone" href="#contact" onclick="closeMob()">Get a Quote →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-main">
+    <div>
+      <div class="hero-tag">South-East Queensland</div>
+      <h1>Electrical<br>done <em>right.</em></h1>
+      <p class="hero-p">Residential, commercial, solar and EV charging across South-East Queensland. Licensed, insured, and built on our reputation.</p>
+      <div class="hero-acts">
+        <a href="#contact" class="btn-cream">Request a Quote</a>
+        <a href="#portfolio" class="btn-ghost">View Our Work →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-svc-item"><span class="hs-name">Residential</span><span class="hs-cat">Homes</span></div>
+      <div class="hero-svc-item"><span class="hs-name">Commercial</span><span class="hs-cat">Business</span></div>
+      <div class="hero-svc-item"><span class="hs-name">Solar &amp; Battery</span><span class="hs-cat">Renewable</span></div>
+      <div class="hero-svc-item"><span class="hs-name">EV Charging</span><span class="hs-cat">Electric Vehicles</span></div>
+      <div class="hero-svc-item"><span class="hs-name">Level 2 Services</span><span class="hs-cat">Metering</span></div>
+      <div class="hero-svc-item"><span class="hs-name">Automation</span><span class="hs-cat">Smart Home</span></div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="hero-strip-inner">
+      <div class="stat-block"><div class="stat-num">10<em>+</em></div><div class="stat-lbl">Years in the trade</div></div>
+      <div class="stat-block"><div class="stat-num">500<em>+</em></div><div class="stat-lbl">Projects completed</div></div>
+      <div class="stat-block"><div class="stat-num">100<em>%</em></div><div class="stat-lbl">Licensed &amp; insured</div></div>
+      <div class="stat-block"><div class="stat-num">SEQ</div><div class="stat-lbl">Wide service area</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-layout">
+      <div class="reveal">
+        <span class="eyebrow">About Us</span>
+        <h2>Built on<br><em>reputation.</em></h2>
+        <p class="about-lead">We're a locally owned electrical business that takes pride in every job — whether it's a single power point or a full commercial fit-out.</p>
+        <div class="about-body">
+          <p>At Volta Solutions, we believe the best advertising is a job done well. Our team of fully licensed electricians shows up on time, works cleanly, and communicates clearly — because that's simply how it should be.</p>
+          <p>We don't upsell, we don't cut corners, and we don't disappear after the job. We're here for the long term, and proud of the relationships we've built across South-East Queensland.</p>
+        </div>
+        <a class="about-link" href="#contact">Talk to us about your project →</a>
+      </div>
+      <div class="reveal d2">
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-key">Location</span><span class="spec-val">South-East Queensland</span></div>
+          <div class="spec-row"><span class="spec-key">Licence</span><span class="spec-val">QLD Licensed &amp; Insured</span></div>
+          <div class="spec-row"><span class="spec-key">Hours</span><span class="spec-val">Mon – Sat, 7am – 6pm</span></div>
+          <div class="spec-row"><span class="spec-key">After Hours</span><span class="spec-val">0416 137 150</span></div>
+          <div class="spec-row"><span class="spec-key">Specialties</span><span class="spec-val">Residential · Commercial · Solar</span></div>
+        </div>
+        <div class="num-cards">
+          <div class="num-card"><div class="nc-num">10+</div><div class="nc-lbl">Years in the trade</div></div>
+          <div class="num-card"><div class="nc-num">500+</div><div class="nc-lbl">Jobs completed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <span class="eyebrow">What We Do</span>
+        <h2>Our <em>services.</em></h2>
+      </div>
+      <p class="svc-note">From single residential jobs to full commercial projects — we cover it all.</p>
+    </div>
+    <div class="svc-row reveal"><span class="svc-n">01</span><span class="svc-t">Residential</span><span class="svc-d">New builds, renovations, switchboards, lighting and power points. Your home, done properly.</span></div>
+    <div class="svc-row reveal d1"><span class="svc-n">02</span><span class="svc-t">Commercial</span><span class="svc-d">Shop fit-outs, offices, restaurants and high-rise. Delivered on time and to code.</span></div>
+    <div class="svc-row reveal d2"><span class="svc-n">03</span><span class="svc-t">Solar &amp; Battery</span><span class="svc-d">Quality systems, properly sized. Cut your bills and stop feeding the grid.</span></div>
+    <div class="svc-row reveal d3"><span class="svc-n">04</span><span class="svc-t">EV Charging</span><span class="svc-d">Home and commercial charger installation. All brands, all property types.</span></div>
+    <div class="svc-row reveal d4"><span class="svc-n">05</span><span class="svc-t">Level 2 Services</span><span class="svc-d">New connections, metering, disconnections. Overhead and underground.</span></div>
+    <div class="svc-row reveal"><span class="svc-n">06</span><span class="svc-t">Automation</span><span class="svc-d">Lighting, climate, security and access control. Smart systems that actually make sense.</span></div>
+  </div>
+  <div class="svc-footer">
+    <div class="sf-text">Not sure what you need?<br><em>Just get in touch.</em></div>
+    <div class="sf-acts">
+      <a href="#contact" class="btn-dark">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="portfolio-head reveal">
+      <div>
+        <span class="eyebrow">Our Work</span>
+        <h2>Recent <em>projects.</em></h2>
+      </div>
+      <p class="portfolio-head-note">A selection of residential, commercial and renewable energy projects across South-East Queensland.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="portfolio-grid reveal">
+
+      <!-- Card 1 – large -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-1"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">Commercial</div>
+          <div class="p-title">Restaurant & Bar Fit-Out</div>
+          <div class="p-sub">Complete electrical installation including feature lighting, kitchen power, data and AV systems for a 120-seat venue.</div>
+          <div class="p-loc">Brisbane CBD</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-2"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">Solar & Battery</div>
+          <div class="p-title">10kW Solar + Battery</div>
+          <div class="p-sub">Residential solar and battery system. Estimated 80% reduction in grid usage.</div>
+          <div class="p-loc">Robina, Gold Coast</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-3"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">Residential</div>
+          <div class="p-title">New Build — Full Electrical</div>
+          <div class="p-sub">Complete electrical fitout for a four-bedroom prestige home including smart lighting and switchboard upgrade.</div>
+          <div class="p-loc">Ipswich</div>
+        </div>
+      </div>
+
+      <!-- Card 4 – large -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-4"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">EV Charging</div>
+          <div class="p-title">Commercial EV Charging Hub</div>
+          <div class="p-sub">Six-bay EV charging station for a Logan business park including load management system and dedicated switchboard.</div>
+          <div class="p-loc">Logan Business Park</div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-5"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><path d="M12 22V12"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">Automation</div>
+          <div class="p-title">Smart Home Integration</div>
+          <div class="p-sub">Full home automation — lighting scenes, climate, security and access control.</div>
+          <div class="p-loc">Broadbeach Waters</div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="p-card">
+        <div class="p-card-bg p-bg-6"></div>
+        <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,1)" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="p-overlay">
+          <div class="p-tag">Level 2</div>
+          <div class="p-title">Underground Connection</div>
+          <div class="p-sub">New underground service connections for a 28-lot residential subdivision.</div>
+          <div class="p-loc">Moreton Bay</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="portfolio-upload reveal">
+      <span class="pu-text"><strong>Your photos go here.</strong> Replace the placeholder cards above with real project images once you have them ready.</span>
+      <a href="#contact" style="font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;padding:9px 20px;border-radius:6px;background:rgba(242,223,202,0.08);color:rgba(242,223,202,0.5);text-decoration:none;border:1px solid rgba(242,223,202,0.1);">Enquire About a Project</a>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="wrap">
+    <div class="areas-layout">
+      <div class="reveal">
+        <span class="eyebrow">Where We Work</span>
+        <h2>Service<br><em>areas.</em></h2>
+        <p class="areas-intro">We service homes and businesses across South-East Queensland — from Brisbane through Logan, Ipswich, the Gold Coast and beyond. Not sure if we cover your area? Give us a call.</p>
+        <div class="areas-grid">
+          <div class="area-cell">Brisbane</div>
+          <div class="area-cell">Gold Coast</div>
+          <div class="area-cell">Logan</div>
+          <div class="area-cell">Ipswich</div>
+          <div class="area-cell">Redland Bay</div>
+          <div class="area-cell">Sunshine Coast</div>
+          <div class="area-cell">Moreton Bay</div>
+          <div class="area-cell">Scenic Rim</div>
+          <div class="area-cell">Surfers Paradise</div>
+          <div class="area-cell">Southport</div>
+          <div class="area-cell">Nerang</div>
+          <div class="area-cell">Coolangatta</div>
+          <div class="area-cell">Robina</div>
+          <div class="area-cell">Beenleigh</div>
+          <div class="area-cell">Capalaba</div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="contact-card">
+          <span class="cc-lbl">Get in touch</span>
+          <p style="font-size:16px;font-weight:300;color:rgba(242,223,202,0.55);line-height:1.8;margin-bottom:24px;">Submit a contact request and we'll get back to you promptly — usually within one business day.</p>
+          <a href="#contact" class="btn-cream" style="display:inline-block;">Send a Request</a>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(242,223,202,0.08);">
+            <span class="cc-lbl" style="margin-bottom:6px;">Email</span>
+            <a class="cc-email" href="/cdn-cgi/l/email-protection#1b72757d745b6d74776f7a6874776e6f7274756835787476357a6e"><span class="__cf_email__" data-cfemail="6900070f06291f06051d081a06051c1d0006071a470a060447081c">[email&#160;protected]</span></a>
+          </div>
+        </div>
+        <div class="hours-card">
+          <div class="h-row"><span class="h-day">Monday – Friday</span><span class="h-time">7:00am – 6:00pm</span></div>
+          <div class="h-row"><span class="h-day">Saturday</span><span class="h-time">8:00am – 4:00pm</span></div>
+          <div class="h-row"><span class="h-day">Sunday</span><span class="h-special">By arrangement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:64px">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>Let's talk about<br>your <em>project.</em></h2>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-form reveal">
+        <div class="form-title">Send us a message</div>
+        <div class="two-col">
+          <div class="field"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="field"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="04XX XXX XXX"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+        <div class="field">
+          <label>Service Required</label>
+          <select>
+            <option value="">What can we help with?</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Solar &amp; Battery</option>
+            <option>EV Charging</option>
+            <option>Level 2 Services</option>
+            <option>Automation</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label>Tell us about the job</label><textarea placeholder="As much or as little detail as you like..."></textarea></div>
+        <button class="submit-btn" id="submitBtn">Send Message</button>
+      </div>
+      <div class="contact-right reveal d2">
+        <p class="contact-tag">Fill in the form and we'll get back to you — usually within one business day. For emergencies outside of business hours, see below.</p>
+        <div class="ci"><div class="ci-lbl">Email</div><div class="ci-val"><a href="/cdn-cgi/l/email-protection#bed7d0d8d1fec8d1d2cadfcdd1d2cbcad7d1d0cd90ddd1d390dfcb"><span class="__cf_email__" data-cfemail="bad3d4dcd5faccd5d6cedbc9d5d6cfced3d5d4c994d9d5d794dbcf">[email&#160;protected]</span></a></div></div>
+        <div class="ci"><div class="ci-lbl">Service Area</div><div class="ci-val">South-East Queensland</div></div>
+        <div class="ci"><div class="ci-lbl">Business Hours</div><div class="ci-val">Mon – Sat, 7am – 6pm</div></div>
+        <div class="ci">
+          <div class="ci-lbl">After Hours Emergencies</div>
+          <div class="ci-val"><a href="tel:0416137150">0416 137 150</a></div>
+        </div>
+        <div class="lic-panel">
+          <div class="lic-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(242,223,202,0.9)" stroke-width="2" stroke-linecap="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lic-lbl">Licencing</div>
+            <div class="lic-val">QLD Licensed Electricians · Fully Insured</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a class="logo-svg" href="#hero">
+      <svg class="logo-icon" width="38" height="38" viewBox="0 0 42 42" fill="none">
+        <path class="plug-circle" d="M34 21 A13 13 0 1 1 8.5 28" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect class="plug-fill" x="16" y="19" width="10" height="9" rx="2"/>
+        <rect class="plug-fill" x="18" y="13" width="2.5" height="7" rx="1.2"/>
+        <rect class="plug-fill" x="21.5" y="13" width="2.5" height="7" rx="1.2"/>
+        <path class="plug-circle" d="M21 28 L21 35" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-wordmark"><span>Volta</span><span>Solutions</span></div>
+    </a>
+    <nav class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#areas">Areas</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" style="font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;padding:9px 22px;border-radius:6px;background:var(--cream);color:var(--charcoal);text-decoration:none;">Get a Quote</a>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 Volta Solutions. All rights reserved.</span>
+    <span>QLD Licensed Electricians · Fully Insured</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > document.getElementById('hero').offsetHeight - 100);
+});
+
+document.getElementById('ham').addEventListener('click', () => {
+  document.getElementById('mob').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('mobClose').addEventListener('click', closeMob);
+function closeMob() {
+  document.getElementById('mob').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const obs = new IntersectionObserver(e => {
+  e.forEach(x => { if (x.isIntersecting) x.target.classList.add('
